@@ -1,0 +1,13 @@
+name: TurkBedWars
+version: 1.0
+main: tr.bedwars.TurkBedWars
+api-version: '1.21'
+author: Sen
+description: Tamamen Turkce Gelismis BedWars Eklentisi
+
+commands:
+  bw:
+    description: BedWars ana komutu
+    aliases: [bedwars]
+  market:
+    description: BedWars esya marketini acar
