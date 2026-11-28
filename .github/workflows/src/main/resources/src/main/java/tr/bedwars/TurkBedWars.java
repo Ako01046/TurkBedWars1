@@ -40,41 +40,44 @@ public class TurkBedWars extends JavaPlugin implements CommandExecutor, Listener
     }
 
     @Override
-    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+    public boolean onCommand(CommandSender sender, Command cmd, String label, String... args) {
         if (!(sender instanceof Player p)) return true;
+        List<String> argList = Arrays.asList(args);
+
         if (cmd.getName().equalsIgnoreCase("market")) {
             if (getOyuncuArenasi(p) != null) marketAc(p);
             return true;
         }
-        if (args.length == 0) {
+        if (argList.isEmpty()) {
             p.sendMessage("§c/bw olustur, lobi, takim, jenerator, marketkoy, katil, ayril, baslat, efekt");
             return true;
         }
-        String alt = args[0].toLowerCase();
-        if (alt.equals("olustur") && p.hasPermission("bedwars.admin") && args.length >= 2) {
-            arenalar.put(args[1].toLowerCase(), new Arena(args[1]));
+
+        String alt = argList.get(0).toLowerCase();
+        if (alt.equals("olustur") && p.hasPermission("bedwars.admin") && argList.size() >= 2) {
+            arenalar.put(argList.get(1).toLowerCase(), new Arena(argList.get(1)));
             arenalariKaydet();
-            p.sendMessage("§aArena olusturuldu!");
-        } else if (alt.equals("lobi") && p.hasPermission("bedwars.admin") && args.length >= 2) {
-            Arena a = arenalar.get(args[1].toLowerCase());
+            p.sendMessage("§aArena olusturuldu: " + argList.get(1));
+        } else if (alt.equals("lobi") && p.hasPermission("bedwars.admin") && argList.size() >= 2) {
+            Arena a = arenalar.get(argList.get(1).toLowerCase());
             if (a != null) { a.beklemeLobisi = p.getLocation(); arenalariKaydet(); p.sendMessage("§aLobi ayarlandi!"); }
-        } else if (alt.equals("takim") && p.hasPermission("bedwars.admin") && args.length >= 4) {
-            Arena a = arenalar.get(args[1].toLowerCase());
+        } else if (alt.equals("takim") && p.hasPermission("bedwars.admin") && argList.size() >= 4) {
+            Arena a = arenalar.get(argList.get(1).toLowerCase());
             if (a == null) return true;
-            Takim t = a.takimlar.get(args[2].toLowerCase());
+            Takim t = a.takimlar.get(argList.get(2).toLowerCase());
             if (t == null) return true;
-            if (args[3].equalsIgnoreCase("dogus")) { t.dogus = p.getLocation(); p.sendMessage("§aDogus ayarlandi!"); }
-            if (args[3].equalsIgnoreCase("yatak")) { t.yatak = p.getLocation().getBlock().getLocation(); p.sendMessage("§aYatak ayarlandi!"); }
+            if (argList.get(3).equalsIgnoreCase("dogus")) { t.dogus = p.getLocation(); p.sendMessage("§aDogus ayarlandi!"); }
+            if (argList.get(3).equalsIgnoreCase("yatak")) { t.yatak = p.getLocation().getBlock().getLocation(); p.sendMessage("§aYatak ayarlandi!"); }
             arenalariKaydet();
-        } else if (alt.equals("jenerator") && p.hasPermission("bedwars.admin") && args.length >= 3) {
-            Arena a = arenalar.get(args[1].toLowerCase());
-            if (a != null) { a.jeneratorler.add(new Jenerator(args[2].toLowerCase(), p.getLocation())); arenalariKaydet(); p.sendMessage("§aJenerator eklendi!"); }
+        } else if (alt.equals("jenerator") && p.hasPermission("bedwars.admin") && argList.size() >= 3) {
+            Arena a = arenalar.get(argList.get(1).toLowerCase());
+            if (a != null) { a.jeneratorler.add(new Jenerator(argList.get(2).toLowerCase(), p.getLocation())); arenalariKaydet(); p.sendMessage("§aJenerator eklendi!"); }
         } else if (alt.equals("marketkoy") && p.hasPermission("bedwars.admin")) {
             Villager v = (Villager) p.getWorld().spawnEntity(p.getLocation(), EntityType.VILLAGER);
             v.setCustomName("§6§lESYA MARKETI"); v.setCustomNameVisible(true); v.setAI(false); v.setInvulnerable(true);
         } else if (alt.equals("efekt")) efektMenusuAc(p);
-        else if (alt.equals("katil") && args.length >= 2) {
-            Arena a = arenalar.get(args[1].toLowerCase());
+        else if (alt.equals("katil") && argList.size() >= 2) {
+            Arena a = arenalar.get(argList.get(1).toLowerCase());
             if (a != null) a.oyuncuKatil(p);
         } else if (alt.equals("ayril")) {
             Arena a = getOyuncuArenasi(p);
@@ -284,6 +287,7 @@ public class TurkBedWars extends JavaPlugin implements CommandExecutor, Listener
             }
         }.runTaskTimer(this, 20L, 20L);
     }
+
     public Arena getOyuncuArenasi(Player p) {
         for (Arena a : arenalar.values()) if (a.oyuncular.contains(p.getUniqueId())) return a;
         return null;
@@ -328,7 +332,6 @@ public class TurkBedWars extends JavaPlugin implements CommandExecutor, Listener
             arenalar.put(ad.toLowerCase(), a);
         }
     }
-
     class Arena {
         String ad; Location beklemeLobisi; boolean oynaniyor = false;
         List<UUID> oyuncular = new ArrayList<>(); Map<String, Takim> takimlar = new LinkedHashMap<>();
@@ -442,3 +445,4 @@ public class TurkBedWars extends JavaPlugin implements CommandExecutor, Listener
         Jenerator(String tip, Location konum) { this.tip = tip; this.konum = konum; }
     }
 }
+
