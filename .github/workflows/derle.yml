@@ -15,12 +15,12 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: maven
       - name: JAR Olustur
-        run: mvn -B package --file pom.xml
+        run: |
+          echo '<settings><profiles><profile><id>s</id><repositories><repository><id>spigot</id><url>https://spigotmc.org</url></repository></repositories></profile></profiles><activeProfiles><activeProfile>s</activeProfile></activeProfiles></settings>' > settings.xml
+          mvn -B -s settings.xml package --file pom.xml
       - name: JAR Dosyasini Yukle
         uses: actions/upload-artifact@v4
         with:
           name: TurkBedWars-JAR
           path: target/*.jar
-
