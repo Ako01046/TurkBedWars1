@@ -1,0 +1,8 @@
+name: TurkBedWars
+version: 1.0
+main: tr.bedwars.TurkBedWars
+api-version: '1.21'
+commands:
+  bw:
+    aliases: [bedwars]
+  market:
