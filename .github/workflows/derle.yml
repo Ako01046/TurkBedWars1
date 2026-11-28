@@ -1,0 +1,26 @@
+name: Eklenti Derle
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Java 21 Kur
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: JAR Olustur
+        run: mvn -B package --file pom.xml
+      - name: JAR Dosyasini Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurkBedWars-JAR
+          path: target/*.jar
+
